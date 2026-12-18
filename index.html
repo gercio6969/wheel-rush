@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Wheel Rush</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+  body { margin: 0; overflow: hidden; background: #222; color: #fff; font-family: sans-serif; touch-action: none; }
+  canvas { display: block; }
+  #panel { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center;
+           justify-content: center; gap: 12px; text-align: center; background: rgba(0,0,0,.7); }
+  #panel[hidden] { display: none; }
+  #topBox h2 { margin: 0 0 6px; }
+  #top { margin: 0; padding-left: 28px; text-align: left; font-size: 18px; }
+  button, input { font-size: 20px; padding: 10px 20px; border: 0; border-radius: 8px; }
+  button { background: #e53935; color: #fff; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="panel">
+  <h1>Wheel Rush</h1>
+  <p id="info">Turn your phone like a steering wheel.<br>Arrow keys on a computer.</p>
+  <div id="save" hidden><input id="name" maxlength="20" placeholder="Your name"> <button id="saveBtn">Save</button></div>
+  <div id="topBox" hidden><h2>Top 10</h2><ol id="top"></ol></div>
+  <button id="startBtn">Start</button>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
